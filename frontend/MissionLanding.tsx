@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { ArrowRight, Check, Compass, Lightbulb, Sparkles } from 'lucide-react';
+import { getSiteLanguage, localizedPath, SiteLanguageSelector } from './SiteLanguage';
 
 const values = [
   ['01', 'Creemos en las ideas', 'Toda gran historia comienza con una idea. Respetamos la creatividad, la iniciativa y el valor de quienes deciden construir algo propio.'],
@@ -15,15 +16,16 @@ function Header() {
   return (
     <header className="sticky top-0 z-50 border-b border-[#E8EAF0] bg-[#F8F9FC]/95 backdrop-blur-md">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-5 py-4 sm:px-8 lg:px-10">
-        <a href="/" aria-label="StrellaTech, inicio" className="inline-flex shrink-0 items-center gap-3 py-2 text-xs font-semibold tracking-[.18em] text-[#20212A] sm:text-sm">
+        <a href={localizedPath('/', getSiteLanguage())} aria-label="StrellaTech, inicio" className="inline-flex shrink-0 items-center gap-3 py-2 text-xs font-semibold tracking-[.18em] text-[#20212A] sm:text-sm">
           <span aria-hidden="true" className="size-2 rounded-full bg-[#FF7A45]" />
           STRELLATECH
         </a>
         <nav aria-label="Navegación principal" className="flex min-w-0 items-center gap-3 text-xs sm:gap-6 sm:text-sm">
-          <a href="/#soluciones" className="hidden text-[#686B78] transition-colors hover:text-[#6C4CF1] sm:inline">Soluciones</a>
-          <a href="/#aprendizaje" className="hidden text-[#686B78] transition-colors hover:text-[#6C4CF1] sm:inline">Aprendizaje</a>
-          <a href="/mision" aria-current="page" className="leading-tight text-[#4931A8]">Nuestra esencia</a>
-          <a href="/#contacto" className="rounded-full bg-[#FF7A45] px-3 py-2 text-center leading-tight text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#e96834] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6C4CF1] focus-visible:ring-offset-2 sm:px-4">Construyamos algo</a>
+          <a href={localizedPath('/#soluciones', getSiteLanguage())} className="hidden text-[#686B78] transition-colors hover:text-[#6C4CF1] sm:inline">Soluciones</a>
+          <a href={localizedPath('/#aprendizaje', getSiteLanguage())} className="hidden text-[#686B78] transition-colors hover:text-[#6C4CF1] sm:inline">Aprendizaje</a>
+          <a href={localizedPath('/mision', getSiteLanguage())} aria-current="page" className="leading-tight text-[#4931A8]">Nuestra esencia</a>
+          <a href={localizedPath('/#contacto', getSiteLanguage())} className="rounded-full bg-[#FF7A45] px-3 py-2 text-center leading-tight text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#e96834] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6C4CF1] focus-visible:ring-offset-2 sm:px-4">Construyamos algo</a>
+          <SiteLanguageSelector />
         </nav>
       </div>
     </header>
@@ -167,7 +169,7 @@ function ClosingSection() {
         <p className="mx-auto mt-7 max-w-2xl text-lg leading-8 text-white/75 sm:mt-8 sm:text-xl">En Strellatech, no solo creamos tecnología. Ayudamos a hacer posibles nuevas historias.</p>
         <p className="mt-12 text-xs font-semibold tracking-[0.3em] text-white sm:mt-14">STRELLATECH</p>
         <p className="mt-3 text-xs tracking-[0.12em] text-white/70 sm:text-sm">Tecnología para imaginar, crear y llegar más lejos.</p>
-        <a href="/#soluciones" className="mt-9 inline-flex min-h-12 items-center justify-center rounded-full bg-[#FF7A45] px-6 py-3 text-sm font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#e96834] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#4931A8]">
+        <a href={localizedPath('/#soluciones', getSiteLanguage())} className="mt-9 inline-flex min-h-12 items-center justify-center rounded-full bg-[#FF7A45] px-6 py-3 text-sm font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#e96834] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#4931A8]">
           Conocer nuestras soluciones <ArrowRight aria-hidden="true" className="ml-2 size-4" />
         </a>
       </div>
@@ -181,8 +183,8 @@ function Footer() {
       <div className="mx-auto flex max-w-7xl flex-col gap-5 text-sm sm:flex-row sm:items-center sm:justify-between">
         <p className="font-semibold tracking-[0.2em]">STRELLATECH</p>
         <div className="flex flex-wrap gap-x-6 gap-y-3 text-[#F8F9FC]/65">
-          <a href="/" className="transition-colors hover:text-white">Inicio</a>
-          <a href="/#soluciones" className="transition-colors hover:text-white">Soluciones</a>
+          <a href={localizedPath('/', getSiteLanguage())} className="transition-colors hover:text-white">Inicio</a>
+          <a href={localizedPath('/#soluciones', getSiteLanguage())} className="transition-colors hover:text-white">Soluciones</a>
           <a href="mailto:contacto@strellatech.com" className="transition-colors hover:text-white">Contacto</a>
         </div>
       </div>

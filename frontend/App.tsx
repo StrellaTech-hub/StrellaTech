@@ -1,5 +1,6 @@
-import React, { useState, useEffect, createContext, useContext, useRef } from 'react';
+import React, { useState, useEffect, createContext, useContext } from 'react';
 import { AppRouter } from './CorporateHome';
+import { getSiteLanguage, SiteLanguageSelector } from './SiteLanguage';
 import { 
   ChefHat, 
   TrendingUp, 
@@ -20,7 +21,6 @@ import {
   BarChart3,
   Leaf,
   Receipt,
-  Globe,
   DollarSign
 } from 'lucide-react';
 
@@ -335,7 +335,6 @@ const translations: Record<Language, Record<string, string>> = {
 
 interface LanguageContextType {
   lang: Language;
-  setLang: (lang: Language) => void;
   t: (key: string) => string;
 }
 
@@ -348,14 +347,14 @@ const useLanguage = () => {
 };
 
 const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [lang, setLang] = useState<Language>('es');
+  const [lang] = useState<Language>(() => getSiteLanguage());
 
   const t = (key: string): string => {
     return translations[lang][key] || key;
   };
 
   return (
-    <LanguageContext.Provider value={{ lang, setLang, t }}>
+    <LanguageContext.Provider value={{ lang, t }}>
       {children}
     </LanguageContext.Provider>
   );
@@ -410,65 +409,6 @@ const AccordionItem = ({ question, answer, isOpen, onClick }: { question: string
       >
         <p className="text-secondaryText leading-relaxed font-light">{answer}</p>
       </div>
-    </div>
-  );
-};
-
-// --- Language Dropdown Component ---
-
-const LanguageDropdown = () => {
-  const { lang, setLang } = useLanguage();
-  const [isOpen, setIsOpen] = useState(false);
-  const dropdownRef = useRef<HTMLDivElement>(null);
-
-  const languages: { code: Language; label: string }[] = [
-    { code: 'es', label: 'Español' },
-    { code: 'en', label: 'English' },
-    { code: 'sr', label: 'Srpski' }
-  ];
-
-  useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
-        setIsOpen(false);
-      }
-    };
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, []);
-
-  return (
-    <div className="relative" ref={dropdownRef}>
-      <button 
-        onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center gap-1.5 text-secondaryText hover:text-brand transition-colors focus:outline-none"
-        aria-label="Select Language"
-      >
-        <Globe className="w-4 h-4" />
-        <span className="text-xs font-bold uppercase">{lang}</span>
-        <ChevronDown className={`w-3 h-3 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`} />
-      </button>
-
-      {isOpen && (
-        <div className="absolute right-0 mt-2 w-32 bg-white rounded-xl shadow-lg border border-purple-50 py-1 z-50 animate-fade-in-up" style={{ animationDuration: '0.2s' }}>
-          {languages.map((l) => (
-            <button
-              key={l.code}
-              onClick={() => {
-                setLang(l.code);
-                setIsOpen(false);
-              }}
-              className={`w-full text-left px-4 py-2 text-sm transition-colors ${
-                lang === l.code 
-                  ? 'bg-purple-50 text-brand font-medium' 
-                  : 'text-secondaryText hover:bg-slate-50 hover:text-primaryText'
-              }`}
-            >
-              {l.label}
-            </button>
-          ))}
-        </div>
-      )}
     </div>
   );
 };
@@ -617,7 +557,7 @@ const DynamicTitle = () => {
 // --- Main Sections ---
 
 const Navbar = () => {
-  const { t, lang, toggleLanguage } = useLanguage();
+  const { t } = useLanguage();
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -646,7 +586,7 @@ const Navbar = () => {
         </div>
 
         <div className="hidden md:flex items-center gap-6">
-          <LanguageDropdown />
+          <SiteLanguageSelector />
           <Button variant="secondary" className="text-sm py-2 px-5">
             {t('nav.earlyAccess')}
           </Button>
@@ -654,7 +594,7 @@ const Navbar = () => {
 
         {/* Mobile Toggle */}
         <div className="md:hidden flex items-center gap-4">
-          <LanguageDropdown />
+          <SiteLanguageSelector />
           <button 
             className="text-secondaryText hover:text-primaryText p-2"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
