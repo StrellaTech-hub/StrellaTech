@@ -49,16 +49,38 @@ function NinaDashboardMockup() {
 }
 
 export function ProductEcosystemOverview() {
+  const isEnglish = getSiteLanguage() === 'en';
+  const copy = isEnglish ? {
+    eyebrow: 'Our ecosystem',
+    title: 'Technology for the way you work.',
+    description: 'StrellaTech builds digital solutions and products of our own. Explore two distinct ways to bring greater clarity to business management.',
+    tagline: 'We build technology.',
+    ownProducts: 'Our products',
+    businessManagement: 'Business management',
+    octodeskDescription: 'For teams and businesses that need organization and control.',
+    entrepreneurManagement: 'For women entrepreneurs',
+    ninaDescription: 'For women entrepreneurs looking to grow their business.',
+  } : {
+    eyebrow: 'Nuestro ecosistema',
+    title: 'Tecnología que se adapta a diferentes formas de trabajar.',
+    description: 'StrellaTech construye soluciones digitales y productos propios. Conoce dos maneras distintas de hacer que la gestión del negocio sea más clara.',
+    tagline: 'Construimos tecnología.',
+    ownProducts: 'Productos propios',
+    businessManagement: 'Gestión empresarial',
+    octodeskDescription: 'Para equipos y negocios que necesitan organización y control.',
+    entrepreneurManagement: 'Gestión para emprendedoras',
+    ninaDescription: 'Para emprendedoras que quieren hacer crecer su negocio.',
+  };
   return <section id="productos" className="bg-white px-5 py-16 sm:px-8 sm:py-20 lg:px-10">
     <div className="mx-auto max-w-7xl">
-      <div className="mx-auto max-w-3xl text-center"><p className="text-xs font-bold uppercase tracking-[.18em] text-[#6C4CF1]">Nuestro ecosistema</p><h2 className="mt-4 text-3xl font-semibold leading-[1.08] tracking-[-.045em] text-[#20212A] sm:text-5xl">Tecnología que se adapta a diferentes formas de trabajar.</h2><p className="mt-5 text-base leading-7 text-[#686B78] sm:text-lg sm:leading-8">StrellaTech construye soluciones digitales y productos propios. Conoce dos maneras distintas de hacer que la gestión del negocio sea más clara.</p></div>
+      <div className="mx-auto max-w-3xl text-center"><p className="text-xs font-bold uppercase tracking-[.18em] text-[#6C4CF1]">{copy.eyebrow}</p><h2 className="mt-4 text-3xl font-semibold leading-[1.08] tracking-[-.045em] text-[#20212A] sm:text-5xl">{copy.title}</h2><p className="mt-5 text-base leading-7 text-[#686B78] sm:text-lg sm:leading-8">{copy.description}</p></div>
       <div className="mx-auto mt-10 max-w-4xl">
-        <div className="mx-auto flex w-fit items-center gap-3 rounded-full border border-[#E8EAF0] bg-[#F8F9FC] px-5 py-3"><span className="text-xs font-bold tracking-[.17em] text-[#20212A]">STRELLATECH</span><span className="hidden text-xs text-[#686B78] sm:block">Construimos tecnología.</span></div>
+        <div className="mx-auto flex w-fit items-center gap-3 rounded-full border border-[#E8EAF0] bg-[#F8F9FC] px-5 py-3"><span className="text-xs font-bold tracking-[.17em] text-[#20212A]">STRELLATECH</span><span className="hidden text-xs text-[#686B78] sm:block">{copy.tagline}</span></div>
         <div className="flex justify-center py-2 text-[#A9A8B4]"><ArrowDown size={18} /></div>
-        <div className="mb-3 text-center text-[10px] font-semibold uppercase tracking-[.16em] text-[#686B78]">Productos propios</div>
+        <div className="mb-3 text-center text-[10px] font-semibold uppercase tracking-[.16em] text-[#686B78]">{copy.ownProducts}</div>
         <div className="grid gap-3 md:grid-cols-2">
-          <a href="#octodesk" className="group flex items-center justify-between gap-4 rounded-2xl border border-[#DDD6FF] bg-[#F8F7FF] p-5 transition hover:border-[#6C4CF1] hover:shadow-[0_10px_30px_rgba(73,49,168,.08)]"><div><p className="text-[10px] font-bold uppercase tracking-[.16em] text-[#6C4CF1]">Gestión empresarial</p><p className="mt-1.5 text-lg font-semibold text-[#4931A8]">Octodesk</p><p className="mt-1 text-xs text-[#686B78]">Para equipos y negocios que necesitan organización y control.</p></div><ArrowUpRight size={18} className="shrink-0 text-[#6C4CF1] transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" /></a>
-          <a href="#nina-manager" className="group flex items-center justify-between gap-4 rounded-2xl border border-[#F3CFD4] bg-[#FFF8F8] p-5 transition hover:border-[#E05A6F] hover:shadow-[0_10px_30px_rgba(110,25,61,.08)]"><div><p className="text-[10px] font-bold uppercase tracking-[.16em] text-[#E05A6F]">Gestión para emprendedoras</p><p className="mt-1.5 text-lg font-semibold text-[#6E193D]">Nina Manager</p><p className="mt-1 text-xs text-[#795766]">Para emprendedoras que quieren hacer crecer su negocio.</p></div><ArrowUpRight size={18} className="shrink-0 text-[#E05A6F] transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" /></a>
+          <a href="#octodesk" className="group flex items-center justify-between gap-4 rounded-2xl border border-[#DDD6FF] bg-[#F8F7FF] p-5 transition hover:border-[#6C4CF1] hover:shadow-[0_10px_30px_rgba(73,49,168,.08)]"><div><p className="text-[10px] font-bold uppercase tracking-[.16em] text-[#6C4CF1]">{copy.businessManagement}</p><p className="mt-1.5 text-lg font-semibold text-[#4931A8]">Octodesk</p><p className="mt-1 text-xs text-[#686B78]">{copy.octodeskDescription}</p></div><ArrowUpRight size={18} className="shrink-0 text-[#6C4CF1] transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" /></a>
+          <a href="#nina-manager" className="group flex items-center justify-between gap-4 rounded-2xl border border-[#F3CFD4] bg-[#FFF8F8] p-5 transition hover:border-[#E05A6F] hover:shadow-[0_10px_30px_rgba(110,25,61,.08)]"><div><p className="text-[10px] font-bold uppercase tracking-[.16em] text-[#E05A6F]">{copy.entrepreneurManagement}</p><p className="mt-1.5 text-lg font-semibold text-[#6E193D]">Nina Manager</p><p className="mt-1 text-xs text-[#795766]">{copy.ninaDescription}</p></div><ArrowUpRight size={18} className="shrink-0 text-[#E05A6F] transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" /></a>
         </div>
       </div>
     </div>
