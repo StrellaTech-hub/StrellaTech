@@ -1,6 +1,8 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
 import NinaManagerLanding from './NinaManagerLanding';
 import OctodeskLanding from './OctodeskLanding';
+import OctodeskLandingEn from './OctodeskLandingEn';
+import NinaManagerLandingEn from './NinaManagerLandingEn';
 import MissionLanding from './MissionLanding';
 import { NinaManagerShowcase, ProductEcosystemOverview, ProductHighlights } from './ProductPortfolio';
 import { getSiteLanguage, homeHeroContent, homeMetadata, localizedPath, SiteLanguageSelector, updatePageMetadata } from './SiteLanguage';
@@ -213,8 +215,8 @@ export function AppRouter({ DishManagerApp }: { DishManagerApp: React.ComponentT
   }, [language]);
 
   if (path === '/dish-manager') return <DishManagerApp />;
-  if (path === '/nina-manager') return <NinaManagerLanding />;
-  if (path === '/octodesk') return <OctodeskLanding />;
+  if (path === '/nina-manager') return language === 'en' ? <NinaManagerLandingEn /> : <NinaManagerLanding />;
+  if (path === '/octodesk') return language === 'en' ? <OctodeskLandingEn /> : <OctodeskLanding />;
   if (path === '/mision') return <MissionLanding />;
   if (path === '/traductor-profesional') return <FuturePage title="Traductor Profesional" />;
   if (path === '/bootcamp') return <FuturePage title="Tu primera aplicación empresarial con IA" />;
